@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Notaría 24h en El Millón, Distrito Nacional. Calle Teodoro Chasseriau No.25, Plaza PSP II, Local 202. Compra-venta, testamentos, asuntos migratorios. Desde 1993.">
+    <title>Notario24h | Notaría en El Millón - Desde 1993</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f7fb; color: #1a1a2e; line-height: 1.5; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .visitor-counter { position: fixed; bottom: 24px; left: 24px; background: #0a2540; color: white; padding: 10px 18px; border-radius: 40px; font-size: 14px; font-weight: 600; z-index: 1001; display: flex; align-items: center; gap: 10px; }
+        .visitor-counter i { color: #ffd166; }
+        .visitor-counter span { font-weight: 800; font-size: 18px; color: #ffd166; }
+        .whatsapp-float { position: fixed; bottom: 24px; right: 24px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; z-index: 1000; text-decoration: none; }
+        .top-bar { background: #0a2540; color: white; padding: 10px 0; font-size: 14px; }
+        .top-bar .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .top-bar a { color: white; text-decoration: none; margin-left: 15px; }
+        .translate-panel { display: flex; gap: 8px; }
+        .translate-panel button { background: rgba(255,255,255,0.15); border: none; cursor: pointer; font-weight: 600; padding: 4px 10px; border-radius: 30px; color: white; font-size: 12px; }
+        .translate-panel button.active { background: #ffd166; color: #0a2540; }
+        .navbar { background: white; padding: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 999; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.8rem; font-weight: 700; }
+        .logo .notario-blue { color: #1e4a6b; }
+        .logo .veinticuatro-red { color: #dc2626; }
+        .logo p { font-size: 0.8rem; color: #5a6e7a; margin-top: 5px; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { text-decoration: none; color: #0a2540; font-weight: 700; font-size: 1rem; }
+        .hero { background: linear-gradient(135deg, #0a2540 0%, #1f4e6e 100%); color: white; padding: 60px 0; }
+        .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 20px; }
+        .badge { background: rgba(255,255,255,0.2); display: inline-block; padding: 6px 14px; border-radius: 40px; font-size: 0.8rem; margin-bottom: 20px; }
+        .hero-features { margin: 24px 0; list-style: none; }
+        .hero-features li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .btn { padding: 14px 32px; border-radius: 40px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; font-size: 1rem; }
+        .btn-primary { background: #ffd166; color: #0a2540; }
+        .btn-wa { background: #25D366; color: white; }
+        .hero-form { background: white; color: #1a1a2e; padding: 32px; border-radius: 24px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 16px; border: 2px solid #2c7da0; border-radius: 12px; font-family: inherit; }
+        .form-submit { width: 100%; background: #0a2540; color: white; border: none; padding: 14px; border-radius: 40px; font-weight: 700; cursor: pointer; }
+        .services { padding: 70px 0; background: white; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 12px; color: #DAA520; font-weight: 700; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 32px; }
+        .service-card { background: #f8fafc; padding: 24px; border-radius: 20px; border: 2px solid #2c7da0; }
+        .service-card h3 { color: #2c7da0; font-size: 1.4rem; margin-bottom: 16px; border-bottom: 2px solid #2c7da0; display: inline-block; }
+        .service-card ul { list-style: none; margin-top: 12px; }
+        .service-card li { padding: 6px 0; padding-left: 20px; position: relative; font-size: 0.9rem; }
+        .service-card li:before { content: "▹"; position: absolute; left: 0; color: #DAA520; }
+        .service-icon { font-size: 2rem; color: #DAA520; margin-bottom: 12px; }
+        .trust { background: #f0f4f8; padding: 60px 0; }
+        .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center; }
+        .blog-section { padding: 70px 0; background: white; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 40px; }
+        .blog-card { background: #f8fafc; border-radius: 20px; border: 2px solid #2c7da0; padding: 24px; }
+        .location { padding: 60px 0; background: #f0f4f8; }
+        .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        iframe { width: 100%; height: 350px; border-radius: 20px; border: none; }
+        .footer { background: #0a2540; color: white; padding: 40px 0; text-align: center; }
+        @media (max-width: 768px) {
+            .hero .container { grid-template-columns: 1fr; }
+            .navbar .container { flex-direction: column; gap: 12px; }
+            .location-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .visitor-counter { bottom: 90px; left: 16px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="visitor-counter"><i class="fas fa-eye"></i> VISITAS: <span id="visitCount">0</span></div>
+
+<div class="top-bar">
+    <div class="container">
+        <div><i class="fas fa-map-marker-alt"></i> Calle Teodoro Chasseriau No.25, Plaza PSP II, Local 202, El Millón <i class="fas fa-clock" style="margin-left: 8px;"></i> Lun-Vie 9am-6pm | Sáb 9am-1pm</div>
+        <div class="translate-panel"><button id="translate-es" class="active">🇪🇸 Español</button><button id="translate-en">🇺🇸 English</button><button id="translate-it">🇮🇹 Italiano</button></div>
+    </div>
+</div>
+
+<div class="navbar">
+    <div class="container">
+        <div class="logo"><h1><span class="notario-blue">Notario</span><span class="veinticuatro-red">24h</span> en El Millón, Distrito Nacional</h1><p>Confianza y experiencia desde 1993 | Calle Teodoro Chasseriau No.25, Plaza PSP II, Local 202, El Millón</p></div>
+        <div class="nav-links"><a href="#">Inicio</a><a href="#servicios">Servicios</a><a href="#blog">Noticias</a><a href="#ubicacion">Ubicación</a></div>
+    </div>
+</div>
+
+<div class="hero">
+    <div class="container">
+        <div>
+            <div class="badge"><i class="fas fa-check-circle"></i> Respaldo legal con más de 25 años de experiencia</div>
+            <h1 id="heroTitle">¿Necesita un Notario de confianza 24h en el Distrito Nacional?</h1>
+            <p id="heroDesc">Compra-venta de inmuebles, testamentos, constituciones de empresas, asuntos migratorios y más.</p>
+            <ul class="hero-features"><li><i class="fas fa-gavel"></i> Trámites ágiles y seguros</li><li><i class="fas fa-globe"></i> Asesoría a todo el territorio nacional</li><li><i class="fas fa-map-pin"></i> Oficina en El Millón para DN, Santo Domingo Oeste/Este/Norte</li></ul>
+            <div class="cta-group"><a href="tel:+18293330027" class="btn btn-primary"><i class="fas fa-phone-alt"></i> 829-333-0027</a><a href="tel:+18299013232" class="btn btn-primary"><i class="fas fa-phone-alt"></i> 829-901-3232</a><a href="https://wa.me/18293330027" target="_blank" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a></div>
+        </div>
+        <div class="hero-form">
+            <h3>Solicite su cotización <i class="fas fa-file-invoice"></i></h3>
+            <p>Sin compromiso. Respondemos en <strong>menos de 2 horas</strong>.</p>
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact" />
+                <p style="display:none;"><label>No llenes esto: <input name="bot-field" /></label></p>
+                <div class="form-group"><input type="text" name="nombre" placeholder="Nombre completo" required></div>
+                <div class="form-group"><input type="tel" name="telefono" placeholder="Teléfono / WhatsApp" required></div>
+                <div class="form-group"><select name="servicio"><option value="">Seleccione su servicio</option><option>Compra-venta de inmuebles</option><option>Testamento o sucesión</option><option>Constitución de empresa</option><option>Poder notarial</option><option>Asuntos migratorios</option><option>Legalización, traducción y apostillas</option><option>Otro trámite</option></select></div>
+                <div class="form-group"><textarea name="mensaje" rows="3" placeholder="Cuéntenos su caso..."></textarea></div>
+                <button type="submit" class="form-submit"><i class="fas fa-paper-plane"></i> Enviar mensaje</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="services" id="servicios">
+    <div class="container">
+        <h2 class="section-title">✨ Servicios notariales que ofrecemos ✨</h2>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon"><i class="fas fa-building"></i></div><h3>🏠 Inmuebles</h3><ul><li>Apartamento, locales comerciales, condominio</li><li>Contratos de venta de inmueble</li><li>Contrato de venta de vehículos</li><li>Contrato de alquiler de vivienda y locales comerciales</li><li>Declaraciones juradas</li><li>Poder de representación</li><li>Testamento</li><li>Transferencia de inmueble</li><li>Estudios de títulos</li></ul></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-balance-scale"></i></div><h3>⚖️ Testamentos y herencias</h3><ul><li>Determinación de herederos</li><li>Partición de bienes</li><li>Declaración sucesoral</li></ul></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>🏢 Constitución de empresas</h3><ul><li>Creación de Empresas EIRL, SRL</li><li>Renovación de Registro Mercantil</li><li>Registro de Nombre</li><li>Registro de Empresas Extranjeras</li><li>Estatutos Reglamento para condominio</li><li>Asistencia a Asamblea para Condominio</li></ul></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-file-signature"></i></div><h3>📝 Poderes notariales</h3><ul><li>Poder de representación para matrimonio</li><li>Poder para gestión especial</li><li>Poder para retiro de valores bancarios</li><li>Poder de representación societaria</li><li>Revocaciones</li></ul></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-passport"></i></div><h3>🌐 Legalización y apostillas</h3><ul><li>Legalización de documentos oficiales, educativos, comerciales</li><li>Documentos nacionales e internacionales</li><li>Apostilla y traducción</li></ul></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-plane"></i></div><h3>🛂 Asuntos migratorios</h3><ul><li>Carta de Garantía para Visa</li><li>Permiso de salida para menor</li><li>Declaración jurada de vida y domicilio</li><li>Asesoría para visa, residencia y ciudadanía</li></ul></div>
+        </div>
+    </div>
+</div>
+
+<div class="trust">
+    <div class="container"><div class="trust-grid"><div class="trust-item"><i class="fas fa-certificate"></i><h4>+25 años</h4><p>de experiencia legal</p></div><div class="trust-item"><i class="fas fa-map-marked-alt"></i><h4>Cobertura nacional</h4><p>Asesoría en todo el país</p></div><div class="trust-item"><i class="fas fa-clock"></i><h4>Respuesta rápida</h4><p>menos de 2 horas</p></div><div class="trust-item"><i class="fas fa-shield-alt"></i><h4>Seguridad jurídica</h4><p>Protocolo notarial garantizado</p></div></div></div>
+</div>
+
+<div class="blog-section" id="blog">
+    <div class="container"><h2 style="text-align:center; font-size:2rem;">📰 Noticias y consejos legales</h2><div class="blog-grid"><div class="blog-card"><div class="date">📅 15 Abril 2025</div><h3>Nuevos requisitos para apostillar documentos en RD</h3><p>El Ministerio de Relaciones Exteriores actualizó los procedimientos.</p></div><div class="blog-card"><div class="date">📅 02 Marzo 2025</div><h3>Beneficios de hacer testamento anticipado</h3><p>Proteja a su familia y evite conflictos futuros.</p></div><div class="blog-card"><div class="date">📅 10 Enero 2025</div><h3>Regularización migratoria para extranjeros</h3><p>Nuevos plazos y requisitos para solicitar residencia en RD.</p></div></div></div>
+</div>
+
+<div class="location" id="ubicacion">
+    <div class="container"><div class="location-grid"><div><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.5678!2d-69.9374!3d18.4682!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ea56e8c1a4b5a6f%3A0x123456789abcdef!2sCalle%20Teodoro%20Chasseriau%2025%2C%20El%20Mill%C3%B3n%2C%20Distrito%20Nacional!5e0!3m2!1ses!2sdo!4v1700000000000!5m2!1ses!2sdo" allowfullscreen="" loading="lazy"></iframe></div><div><h3><i class="fas fa-map-pin"></i> Plaza PSP II, Local 202</h3><p><strong>Calle Teodoro Chasseriau No.25, Plaza PSP II, Local 202<br>El Millón, Distrito Nacional</strong></p><p><i class="fas fa-globe"></i> Atendemos en un <strong>radio de 30 km</strong> y brindamos asesoría a clientes en <strong>todo el territorio nacional</strong>.</p><p><i class="fas fa-clock"></i> Horario: Lunes a Viernes 9:00 am - 6:00 pm | Sábados 9:00 am - 1:00 pm</p><p><i class="fas fa-phone"></i> Teléfonos: <strong>829-333-0027</strong> | <strong>829-901-3232</strong></p><div class="cta-group" style="margin-top:20px;"><a href="tel:+18293330027" class="btn btn-primary">Llamar 829-333-0027</a><a href="tel:+18299013232" class="btn btn-primary">Llamar 829-901-3232</a><a href="https://wa.me/18293330027" class="btn btn-wa">WhatsApp</a></div></div></div></div>
+</div>
+
+<div class="footer"><div class="container"><p>© 2025 Notario24h | Calle Teodoro Chasseriau No.25, Plaza PSP II, Local 202, El Millón, Distrito Nacional</p><p>Tel: 829-333-0027 / 829-901-3232 | Desde 1993</p></div></div>
+
+<a href="https://wa.me/18293330027" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+    let visitas = localStorage.getItem('notario24h_visitas');
+    if (visitas === null) { visitas = 1; } else { visitas = parseInt(visitas) + 1; }
+    localStorage.setItem('notario24h_visitas', visitas);
+    document.getElementById('visitCount').innerText = visitas;
+    const translations = { es: { heroTitle: "¿Necesita un Notario de confianza 24h en el Distrito Nacional?", heroDesc: "Compra-venta de inmuebles, testamentos, constituciones de empresas, asuntos migratorios y más." }, en: { heroTitle: "Need a trusted 24h Notary in Distrito Nacional?", heroDesc: "Real estate, wills, company incorporation, immigration matters and more." }, it: { heroTitle: "Hai bisogno di un Notaio di fiducia 24h nel Distrito Nacional?", heroDesc: "Compravendita immobili, testamenti, costituzione di società, pratiche migratorie e altro." } };
+    function applyLanguage(lang) { const t = translations[lang]; if(t) { document.getElementById('heroTitle').innerText = t.heroTitle; document.getElementById('heroDesc').innerText = t.heroDesc; } document.querySelectorAll('.translate-panel button').forEach(btn => btn.classList.remove('active')); document.getElementById(`translate-${lang}`).classList.add('active'); }
+    document.getElementById('translate-es').onclick = () => applyLanguage('es');
+    document.getElementById('translate-en').onclick = () => applyLanguage('en');
+    document.getElementById('translate-it').onclick = () => applyLanguage('it');
+</script>
+</body>
+</html>
